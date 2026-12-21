@@ -1,0 +1,23 @@
+{%- comment -%}
+  Section Spacing Kit — Shopify OS 2.0 snippet
+  Include once in layout/theme.liquid inside <head>:
+    {% render 'section-spacing-kit' %}
+
+  Optional overrides:
+    {% render 'section-spacing-kit', desktop_pad: '40px', mobile_pad: '24px' %}
+{%- endcomment -%}
+
+{{ 'section-spacing-kit.css' | asset_url | stylesheet_tag }}
+
+{%- if desktop_pad != blank or mobile_pad != blank -%}
+  <style>
+    :root {
+      {%- if desktop_pad != blank -%}
+        --sk-shopify-pad-desktop: {{ desktop_pad }};
+      {%- endif -%}
+      {%- if mobile_pad != blank -%}
+        --sk-shopify-pad-mobile: {{ mobile_pad }};
+      {%- endif -%}
+    }
+  </style>
+{%- endif -%}

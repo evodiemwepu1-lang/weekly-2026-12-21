@@ -1,0 +1,39 @@
+/*
+ * Section Spacing Kit — Shopify OS 2.0 (Dawn-based themes)
+ * Smooths out stacked vertical padding between adjacent storefront sections
+ * without clipping full-bleed hero banners or announcement bars.
+ */
+
+:root {
+  --sk-shopify-pad-desktop: 44px;
+  --sk-shopify-pad-mobile: 28px;
+  --sk-shopify-stack-gap-desktop: 32px;
+  --sk-shopify-stack-gap-mobile: 20px;
+}
+
+/* Normalise vertical padding on standard storefront sections */
+.shopify-section:not(.shopify-section-group-header-group):not(.sk-keep-spacing) .section-padding,
+.shopify-section:not(.shopify-section-group-header-group):not(.sk-keep-spacing) [class*="section-"][class*="-padding"] {
+  padding-top: var(--sk-shopify-pad-desktop);
+  padding-bottom: var(--sk-shopify-pad-desktop);
+}
+
+/* Prevent double-padding when two plain sections stack back-to-back */
+.shopify-section:not(.sk-keep-spacing) + .shopify-section:not(.sk-keep-spacing) .section-padding,
+.shopify-section:not(.sk-keep-spacing) + .shopify-section:not(.sk-keep-spacing) [class*="section-"][class*="-padding"] {
+  padding-top: var(--sk-shopify-stack-gap-desktop);
+}
+
+/* Keep mobile scrolling tight so CTAs stay within reach */
+@media screen and (max-width: 749px) {
+  .shopify-section:not(.shopify-section-group-header-group):not(.sk-keep-spacing) .section-padding,
+  .shopify-section:not(.shopify-section-group-header-group):not(.sk-keep-spacing) [class*="section-"][class*="-padding"] {
+    padding-top: var(--sk-shopify-pad-mobile);
+    padding-bottom: var(--sk-shopify-pad-mobile);
+  }
+
+  .shopify-section:not(.sk-keep-spacing) + .shopify-section:not(.sk-keep-spacing) .section-padding,
+  .shopify-section:not(.sk-keep-spacing) + .shopify-section:not(.sk-keep-spacing) [class*="section-"][class*="-padding"] {
+    padding-top: var(--sk-shopify-stack-gap-mobile);
+  }
+}

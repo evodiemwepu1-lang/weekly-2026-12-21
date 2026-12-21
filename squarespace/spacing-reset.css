@@ -1,0 +1,60 @@
+/*
+ * Section Spacing Kit — Squarespace 7.1 (Fluid Engine)
+ * Paste into Website > Pages > Website Tools > Custom CSS.
+ *
+ * Adjust the tokens below to match your site's rhythm.
+ * Add the class "sk-keep-spacing" to any section you want left untouched.
+ */
+
+:root {
+  --sk-section-pad-desktop: 2.4vmax;
+  --sk-section-pad-mobile: 24px;
+  --sk-hero-min-height: 50vh;
+  --sk-footer-pad-desktop: 1.6vmax;
+  --sk-footer-pad-mobile: 18px;
+}
+
+/* Remove forced tall min-heights on standard content sections */
+#page .page-section:not(.has-background):not(.sk-keep-spacing).section-height--small,
+#page .page-section:not(.has-background):not(.sk-keep-spacing).section-height--medium,
+#page .page-section:not(.has-background):not(.sk-keep-spacing).section-height--large {
+  min-height: 0 !important;
+}
+
+/* Apply consistent vertical padding across content sections */
+#page .page-section:not(.has-background):not(.sk-keep-spacing).section-height--small .content-wrapper,
+#page .page-section:not(.has-background):not(.sk-keep-spacing).section-height--medium .content-wrapper,
+#page .page-section:not(.has-background):not(.sk-keep-spacing).section-height--large .content-wrapper {
+  padding-top: var(--sk-section-pad-desktop) !important;
+  padding-bottom: var(--sk-section-pad-desktop) !important;
+}
+
+/* Keep full-bleed hero banners impactful without pushing copy below the fold */
+#page .page-section.has-background:not(.sk-keep-spacing).section-height--medium {
+  min-height: var(--sk-hero-min-height) !important;
+}
+
+/* Tighten global footer spacing */
+#footer-sections .page-section:not(.sk-keep-spacing) {
+  min-height: 0 !important;
+}
+
+#footer-sections .page-section:not(.sk-keep-spacing) .content-wrapper {
+  padding-top: var(--sk-footer-pad-desktop) !important;
+  padding-bottom: var(--sk-footer-pad-desktop) !important;
+}
+
+/* Mobile rhythm */
+@media (max-width: 767px) {
+  #page .page-section:not(.has-background):not(.sk-keep-spacing).section-height--small .content-wrapper,
+  #page .page-section:not(.has-background):not(.sk-keep-spacing).section-height--medium .content-wrapper,
+  #page .page-section:not(.has-background):not(.sk-keep-spacing).section-height--large .content-wrapper {
+    padding-top: var(--sk-section-pad-mobile) !important;
+    padding-bottom: var(--sk-section-pad-mobile) !important;
+  }
+
+  #footer-sections .page-section:not(.sk-keep-spacing) .content-wrapper {
+    padding-top: var(--sk-footer-pad-mobile) !important;
+    padding-bottom: var(--sk-footer-pad-mobile) !important;
+  }
+}

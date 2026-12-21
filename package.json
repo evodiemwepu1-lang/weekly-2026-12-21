@@ -1,0 +1,21 @@
+{
+  "name": "section-spacing-kit",
+  "version": "1.0.0",
+  "description": "Audit oversized vertical whitespace on Squarespace 7.1 and Shopify pages, and fix it with clean responsive CSS.",
+  "type": "module",
+  "main": "src/spacing-audit.js",
+  "scripts": {
+    "test": "node --test test/spacing-audit.test.js"
+  },
+  "keywords": [
+    "squarespace",
+    "shopify",
+    "cro",
+    "css",
+    "whitespace",
+    "layout-audit",
+    "frontend"
+  ],
+  "author": "Evodie Mwepu",
+  "license": "MIT"
+}

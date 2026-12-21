@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Section Spacing Kit — Interactive Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1c1917;
+      background: #f5f5f4;
+    }
+
+    /* Control bar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100000;
+      background: #1c1917;
+      color: #fafaf9;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+      border-bottom: 1px solid #292524;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .toolbar h1 {
+      font-size: 14px;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid #44403c;
+      background: #292524;
+      color: #fafaf9;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #3f3a36; }
+    .btn.active {
+      background: #fafaf9;
+      color: #1c1917;
+      border-color: #fafaf9;
+      font-weight: 600;
+    }
+    .btn.primary {
+      background: #0d9488;
+      border-color: #0d9488;
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn.primary:hover { background: #0f766e; }
+
+    /* Live stats bar */
+    .stats {
+      background: #fff;
+      border-bottom: 1px solid #e7e5e4;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: #44403c;
+    }
+    .stats strong { color: #1c1917; }
+    .badge-ok { color: #0f766e; font-weight: 600; }
+    .badge-warn { color: #dc2626; font-weight: 600; }
+
+    /* Preview frame */
+    .stage {
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .preview-shell {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: max-width 0.2s ease;
+    }
+    .preview-shell.mobile-view {
+      max-width: 390px;
+    }
+
+    /* Demo storefront: Cedar & Clay (fictional brand) */
+    .demo-header {
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e7e5e4;
+      font-size: 14px;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .nav { display: flex; gap: 18px; color: #57534e; font-size: 13px; }
+
+    /* BEFORE state: bloated default section heights & padding */
+    .page-section {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+    }
+    .page-section .content-wrapper {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 120px 28px;
+    }
+    .page-section.alt { background: #fafaf9; }
+    .page-section.has-background {
+      background: linear-gradient(135deg, #292524 0%, #57534e 100%);
+      color: #fafaf9;
+      min-height: 520px;
+    }
+    .page-section.demo-footer {
+      background: #1c1917;
+      color: #d6d3d1;
+      min-height: 300px;
+    }
+
+    /* AFTER state: Spacing Kit applied */
+    .preview-shell.fixed-spacing .page-section:not(.has-background) {
+      min-height: 0;
+    }
+    .preview-shell.fixed-spacing .page-section:not(.has-background) .content-wrapper {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+    .preview-shell.fixed-spacing .page-section.has-background {
+      min-height: 360px;
+    }
+    .preview-shell.fixed-spacing .page-section.has-background .content-wrapper {
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+    .preview-shell.fixed-spacing .page-section.demo-footer .content-wrapper {
+      padding-top: 28px;
+      padding-bottom: 28px;
+    }
+    .preview-shell.mobile-view.fixed-spacing .page-section:not(.has-background) .content-wrapper {
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a8a29e;
+      margin: 0 0 8px;
+    }
+    .page-section h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+    .page-section p {
+      margin: 0 0 18px;
+      max-width: 60ch;
+      line-height: 1.6;
+      color: inherit;
+      opacity: 0.88;
+    }
+    .cta {
+      display: inline-block;
+      background: #1c1917;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .has-background .cta { background: #fafaf9; color: #1c1917; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      border: 1px solid #e7e5e4;
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 15px; }
+    .card p { margin: 0; font-size: 13px; color: #57534e; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <h1>Section Spacing Kit — Demo</h1>
+      <button class="btn active" id="btn-before">Before (default)</button>
+      <button class="btn" id="btn-after">After (Spacing Kit)</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn active" id="btn-desktop">Desktop</button>
+      <button class="btn" id="btn-mobile">Mobile (390px)</button>
+      <button class="btn primary" id="btn-audit">Show Audit Overlay</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats-bar">
+    <span>Loading spacing audit...</span>
+  </div>
+
+  <div class="stage">
+    <div class="preview-shell" id="preview">
+      <header class="demo-header">
+        <span class="brand">Cedar &amp; Clay</span>
+        <nav class="nav">
+          <span>Shop</span>
+          <span>Story</span>
+          <span>Care Guide</span>
+        </nav>
+      </header>
+
+      <div id="page">
+        <section class="page-section has-background" data-section-label="Hero Banner">
+          <div class="content-wrapper">
+            <p class="eyebrow">Small-batch stoneware</p>
+            <h2>Everyday ceramics made to last</h2>
+            <p>Wheel-thrown mugs, bowls and serving platters fired in neutral earth glazes. Fictional demo store for testing section spacing.</p>
+            <a href="#featured" class="cta">Browse collection</a>
+          </div>
+        </section>
+
+        <section class="page-section" id="featured" data-section-label="Featured Collection">
+          <div class="content-wrapper">
+            <h2>Best sellers</h2>
+            <p>Simple shapes that stack neatly in the cupboard and hold heat through a slow morning.</p>
+            <div class="cards">
+              <div class="card"><h3>Stoneware Mug</h3><p>320 ml, matte oat glaze</p></div>
+              <div class="card"><h3>Deep Pasta Bowl</h3><p>22 cm, speckled clay</p></div>
+              <div class="card"><h3>Pour-Over Carafe</h3><p>600 ml, raw rim</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-section alt" data-section-label="Shipping & Care">
+          <div class="content-wrapper">
+            <h2>Packed safely, dishwasher ready</h2>
+            <p>Every order ships in recyclable moulded pulp. If anything arrives chipped, we replace it straight away.</p>
+            <a href="#footer" class="cta">Read our guarantee</a>
+          </div>
+        </section>
+
+        <section class="page-section demo-footer" id="footer" data-section-label="Site Footer">
+          <div class="content-wrapper">
+            <p style="margin:0;font-size:13px;">Cedar &amp; Clay Studio &middot; Demo storefront (cedarandclay.example)</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { auditPage, renderOverlay, clearOverlay, formatReport } from "../src/spacing-audit.js";
+
+    const preview = document.getElementById("preview");
+    const statsBar = document.getElementById("stats-bar");
+    const btnBefore = document.getElementById("btn-before");
+    const btnAfter = document.getElementById("btn-after");
+    const btnDesktop = document.getElementById("btn-desktop");
+    const btnMobile = document.getElementById("btn-mobile");
+    const btnAudit = document.getElementById("btn-audit");
+
+    let showOverlay = true;
+    let isMobile = false;
+
+    function refresh() {
+      const report = auditPage({
+        root: preview,
+        sectionSelector: ".page-section",
+        contentSelector: ".content-wrapper",
+        viewportWidth: isMobile ? 390 : 1280,
+      });
+
+      const statusClass = report.flaggedBandCount === 0 ? "badge-ok" : "badge-warn";
+      statsBar.innerHTML = [
+        `<span>Total height: <strong>${report.totalPageHeightPx}px</strong></span>`,
+        `<span>Flagged blank bands: <span class="${statusClass}">${report.flaggedBandCount}</span></span>`,
+        `<span>Excess blank space: <span class="${statusClass}">${report.flaggedWhitespacePx}px (${report.whitespaceSharePct}%)</span></span>`,
+        `<span>Threshold: <strong>${report.thresholdPx}px (${report.mode})</strong></span>`,
+      ].join("");
+
+      if (showOverlay) {
+        renderOverlay(report, preview);
+        btnAudit.textContent = "Hide Audit Overlay";
+      } else {
+        clearOverlay();
+        btnAudit.textContent = "Show Audit Overlay";
+      }
+      console.clear();
+      console.log(formatReport(report));
+    }
+
+    btnBefore.addEventListener("click", () => {
+      preview.classList.remove("fixed-spacing");
+      btnBefore.classList.add("active");
+      btnAfter.classList.remove("active");
+      requestAnimationFrame(refresh);
+    });
+
+    btnAfter.addEventListener("click", () => {
+      preview.classList.add("fixed-spacing");
+      btnAfter.classList.add("active");
+      btnBefore.classList.remove("active");
+      requestAnimationFrame(refresh);
+    });
+
+    btnDesktop.addEventListener("click", () => {
+      isMobile = false;
+      preview.classList.remove("mobile-view");
+      btnDesktop.classList.add("active");
+      btnMobile.classList.remove("active");
+      setTimeout(refresh, 220);
+    });
+
+    btnMobile.addEventListener("click", () => {
+      isMobile = true;
+      preview.classList.add("mobile-view");
+      btnMobile.classList.add("active");
+      btnDesktop.classList.remove("active");
+      setTimeout(refresh, 220);
+    });
+
+    btnAudit.addEventListener("click", () => {
+      showOverlay = !showOverlay;
+      refresh();
+    });
+
+    window.addEventListener("resize", () => requestAnimationFrame(refresh));
+    refresh();
+  </script>
+</body>
+</html>
